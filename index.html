@@ -182,6 +182,9 @@ a.btn{text-decoration:none}
 .tk-total{display:flex;justify-content:space-between;align-items:baseline;font-weight:700;letter-spacing:.06em;text-transform:uppercase}.tk-total b{font-size:34px;letter-spacing:0}
 .tk-actions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
 .tk-act{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:8px 2px;font:inherit;font-size:12.5px;font-weight:600;display:grid;justify-items:center;gap:1px;cursor:pointer;min-height:48px;align-content:center}
+.tk-par{display:flex;justify-content:space-between;gap:10px;align-items:center;width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font:inherit;font-size:13px;cursor:pointer;text-align:left}.tk-par:hover{border-color:var(--sage)}.tk-par.on{border-color:var(--sage-deep);background:var(--sage-soft,var(--surface))}
+.cag{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap;padding:8px 10px;border:1px dashed var(--sage-deep);border-radius:8px;font-size:13px}.par-star{color:#B98A1E;font-size:1.1em}.par-choice{display:grid;grid-template-columns:1fr 1fr;gap:8px}.par-choice .btn{justify-content:center;padding:12px}
+.art-bulk{margin-bottom:10px}@media(max-width:640px){.art-tbl,.art-tbl tbody{display:block;min-width:0;width:100%}.art-tbl thead{display:none}.art-tbl tr{display:grid;grid-template-columns:28px 1fr auto;gap:4px 8px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.art-tbl td{border:0;padding:0}.art-tbl td:nth-child(3){display:none}.art-tbl td:nth-child(5),.art-tbl td[colspan]{grid-column:2/-1}.art-tbl td:nth-child(5) .btn{flex:1;justify-content:center;min-height:40px}}.art-off td{opacity:.7}.art-off td:last-child{opacity:1}td input[type=checkbox],th input[type=checkbox]{width:18px;height:18px}
 .tk-act small{font-size:10px;color:var(--muted);font-weight:400}.tk-act.danger{color:var(--crit)}.tk-act:disabled{opacity:.45;cursor:not-allowed}.tk-act:not(:disabled):hover{border-color:var(--sage)}
 .btn-pay{width:100%;padding:15px;font:inherit;font-size:20px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;background:var(--good);color:var(--surface);border:0;border-radius:10px;cursor:pointer}.btn-pay small{font-size:11px;letter-spacing:0;opacity:.8;margin-left:8px}.btn-pay:disabled{opacity:.45;cursor:not-allowed}
 .pos-search{margin-bottom:12px}.pos-search .input{font-size:16px;padding:14px 16px 14px 42px;border:2px solid var(--sage)}
@@ -420,7 +423,7 @@ const ic=(n,cls='')=>`<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke
 /* ---------- Données de démonstration ---------- */
 const USERS={admin:{id:'u-admin',name:'Direction KAYANI',short:'DK',role:'admin',email:'direction@kayani.tn'},assistant:{id:'u-assist',name:'Assistante accueil',short:'AS',role:'assistant',email:'accueil@kayani.tn'}};
 const LOGO='data:image/jpeg;base64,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';
-const APP_VERSION='3.17';const APP_VERSION_DATE='29/11/2026';
+const APP_VERSION='3.18';const APP_VERSION_DATE='24/12/2026';
 const STAFF=[{id:'st1',name:'Praticienne',spec:'Soins du corps'},{id:'st2',name:'Thérapeute',spec:'Thérapie et counseling'},{id:'st3',name:'Animateurs',spec:'Clubs : chant, danse, yoga'}];
 const ROOMS=['Cabine 1','Cabine 2','Salle calme','Studio'];
 const SERVICE_CATS=['Soins du corps','Thérapie','Clubs','Autres prestations'];
@@ -609,6 +612,19 @@ function advStatus(a){const b=advBal(a);if(b<=0)return advUsed(a)>0?'utilisée':
 const clientAdvs=cid=>S.advances.filter(a=>a.clientId===cid&&advBal(a)>0).sort((a,b)=>a.date.localeCompare(b.date));
 const clientAdvBal=cid=>cid?clientAdvs(cid).reduce((x,a)=>x+advBal(a),0):0;
 function consumeAdvance(cid,amount,sale){let left=amount;const ids=[];for(const a of clientAdvs(cid)){if(left<=0)break;const t=Math.min(left,advBal(a));a.uses.push({date:TODAY,saleId:sale.id,saleNo:sale.no,amount:t});left-=t;ids.push(a.no)}return ids}
+/* Parrainage : chaque nouvelle cliente envoyée ajoute 10 DT à la cagnotte de sa marraine.
+   Rien n'est stocké sur la fiche : la cagnotte se recalcule à partir des ventes (parrainId, parrainAmt, cagUsed, cagBy),
+   donc elle reste juste hors ligne, entre appareils et après l'annulation d'une vente. */
+const PARRAIN_AMT=10000;
+const parSales=cid=>liveSales().filter(s=>s.parrainId===cid&&s.clientId!==cid);
+const isParrain=cid=>!!cid&&S.sales.some(s=>s.parrainId===cid&&s.status!=='annulée');
+const cagEarned=cid=>parSales(cid).filter(s=>s.total>0&&paidFor(s.id)>=s.total).reduce((a,s)=>a+(s.parrainAmt||0),0);
+const cagUsedBy=cid=>liveSales().filter(s=>s.cagBy===cid).reduce((a,s)=>a+(s.cagUsed||0),0);
+const cagBal=cid=>cid?Math.max(0,cagEarned(cid)-cagUsedBy(cid)):0;
+const star=cid=>isParrain(cid)?'<span class="par-star" title="Marraine">★</span> ':'';
+/* Motif de refus d'un parrainage, ou '' s'il est valable */
+function parError(buyer,par){if(!par)return'';if(!cli(par))return'Marraine introuvable.';if(!buyer)return'Choisissez d\'abord la cliente qui achète.';if(buyer===par)return'Une cliente ne peut pas être sa propre marraine.';
+ if(liveSales().some(s=>s.clientId===buyer))return cname(buyer)+' est déjà venue : le parrainage compte seulement pour un premier achat.';return''}
 /* Encaissements = paiements reçus (hors utilisation d'avance, déjà encaissée) + avances reçues − avances remboursées */
 function encIn(r,user='tous'){const u=x=>user==='tous'||x.user===user;
  return S.payments.filter(p=>p.method!==ADV&&inRange(p.date,r)&&u(p)).reduce((a,p)=>a+p.amount,0)
@@ -660,8 +676,8 @@ const pill=s=>`<span class="pill ${STAT[s]||'p-neutral'}">${esc(s.charAt(0).toUp
 
 /* ---------- État d'interface ---------- */
 const ui={user:null,view:'pos',top:{p:'jour'},cr:{p:'semaine',ref:TODAY,from:'',to:''},period:'mois',ref:TODAY,fcat:'toutes',fuser:'tous',
- pos:{sel:-1,payOpen:false,date:'',time:'12:00',note:'',cashMode:false,tendered:'',detail:false,q:'',cat:'',cart:[],clientId:'',pays:[],method:'Espèces',amount:'',key:null,busy:false,mode:'complet',due:''},
- cat:{tab:'services',q:'',page:1},cli:{q:'',seg:'tous',page:1,tab:'liste',ap:6,sg:'relancer'},club:{sid:'',date:TODAY,p:'mois',ref:TODAY,from:'',to:''},team:{tab:'jour',date:TODAY,m:TODAY.slice(0,7),pm:(+TODAY.slice(8,10)<=10?shiftMonth(TODAY,-1):TODAY).slice(0,7)},docs:{tab:'factures',q:''},exp:{q:'',month:'tous',axe:'tous'},adv:{tab:'avances',st:'ouvertes',q:''},sales:{month:TODAY.slice(0,7),q:'',method:'tous',page:1},
+ pos:{sel:-1,payOpen:false,date:'',time:'12:00',note:'',cashMode:false,tendered:'',detail:false,q:'',cat:'',cart:[],clientId:'',parrainId:'',cagOff:'',pays:[],method:'Espèces',amount:'',key:null,busy:false,mode:'complet',due:''},
+ cat:{tab:'services',q:'',page:1},art:{q:'',f:'actifs',sel:[]},cli:{q:'',seg:'tous',page:1,tab:'liste',ap:6,sg:'relancer'},club:{sid:'',date:TODAY,p:'mois',ref:TODAY,from:'',to:''},team:{tab:'jour',date:TODAY,m:TODAY.slice(0,7),pm:(+TODAY.slice(8,10)<=10?shiftMonth(TODAY,-1):TODAY).slice(0,7)},docs:{tab:'factures',q:''},exp:{q:'',month:'tous',axe:'tous'},adv:{tab:'avances',st:'ouvertes',q:''},sales:{month:TODAY.slice(0,7),q:'',method:'tous',page:1},
  dep:{p:'mois',ref:TODAY,from:'',to:'',miss:'manquant'},compta:{m:(+TODAY.slice(8,10)<=10?shiftMonth(TODAY,-1):TODAY).slice(0,7)},agenda:{date:TODAY,tab:'planning',range:'demain',ap:'mois',typ:''},rep:{type:'ventes',p:'mois',ref:TODAY,from:'',to:''},jr:{p:'semaine',cat:'tous',user:'tous',q:'',lim:100},modal:null,toast:null,nav:false,login:{role:'admin'}};
 const isAdmin=()=>ui.user&&ui.user.role==='admin';
 const ASSIST_VIEWS=['pos','caisse','clients','clubs','agenda','depenses'];
@@ -672,6 +688,8 @@ function log(action,detail){S.audit.unshift({id:uid('LOG'),at:TODAY+' '+hm(nowMi
 const userList=()=>Store.PROD?Store.profiles().map(p=>({id:p.id,name:p.name||p.email,email:p.email,role:p.role})):Object.values(USERS);
 const userName=id=>{if(!Store.PROD)return id==='u-admin'?USERS.admin.name:USERS.assistant.name;const p=Store.profiles().find(x=>x.id===id);return p?(p.name||p.email):(ui.user&&ui.user.id===id?ui.user.name:'Équipe')};
 const confirm2=(key,msg)=>{if(ui.confirm===key){ui.confirm=null;return true}ui.confirm=key;toast(msg);setTimeout(()=>{if(ui.confirm===key)ui.confirm=null},6000);return false};
+/* Bloque l'encaissement si le parrainage saisi n'est pas valable */
+function parGuard(){const P=ui.pos;const e=parError(P.clientId,P.parrainId);if(!e)return true;P.payOpen=false;ui.modal=P.clientId?{type:'posPar',yes:true}:{type:'posClient'};toast(P.clientId?e:'Parrainage : choisissez la cliente qui achète.',true);return false}
 let toastT;function toast(msg,err){ui.toast={msg,err};clearTimeout(toastT);toastT=setTimeout(()=>{ui.toast=null;const ae=document.activeElement;if(ae&&ae.matches('input[type=date],input[type=time]')){const t=document.querySelector('.toast');if(t)t.remove();return}render()},3200);render()}
 
 /* ---------- Vues ---------- */
@@ -680,6 +698,7 @@ const FEATURES={agenda:true};
 const NAV=[
  {group:'Caisse'},
  {id:'pos',label:'Caisse POS',icon:'cart'},
+ {id:'articles',label:'Articles',icon:'leaf',admin:true},
  {group:'Dépenses et caisse'},
  {id:'depenses',label:'Dépenses',icon:'file'},
  {id:'caisse',label:'Ouverture et clôture',icon:'wallet'},
@@ -950,9 +969,9 @@ function viewDashboard(){
 }
 function buildAlerts(){
  const alerts=[];
- const noPrice=S.products.filter(p=>p.price===0);if(noPrice.length)alerts.push(['info',`<b>Herboristerie à compléter</b> · prix et stock manquants pour ${noPrice.map(p=>esc(p.name)).join(', ')}`]);
+ const noPrice=S.products.filter(p=>p.price===0&&p.active!==false);if(noPrice.length)alerts.push(['info',`<b>Herboristerie à compléter</b> · prix et stock manquants pour ${noPrice.map(p=>esc(p.name)).join(', ')}`]);
  S.advances.filter(a=>advBal(a)>0&&a.expected&&a.expected<TODAY).forEach(a=>alerts.push(['warn',`<b>Avance non utilisée</b> · ${esc(cname(a.clientId))}, ${a.no} : ${fmtM(advBal(a))} (prévue le ${fmtD(a.expected)})`]));
- S.products.filter(p=>p.price>0).forEach(p=>{ if(p.stock<=0) alerts.push(['crit',`<b>Rupture</b> · ${esc(p.name)}`]); else if(p.stock<=p.thr) alerts.push(['warn',`<b>Stock faible</b> · ${esc(p.name)} : ${p.stock} restants (seuil ${p.thr})`]);
+ S.products.filter(p=>p.price>0&&p.active!==false).forEach(p=>{ if(p.stock<=0) alerts.push(['crit',`<b>Rupture</b> · ${esc(p.name)}`]); else if(p.stock<=p.thr) alerts.push(['warn',`<b>Stock faible</b> · ${esc(p.name)} : ${p.stock} restants (seuil ${p.thr})`]);
   if(p.expiry&&p.expiry<=addDays(TODAY,30)) alerts.push(['warn',`<b>Péremption proche</b> · ${esc(p.name)}, lot ${p.lot} : ${fmtD(p.expiry)}`]) });
  S.memberships.forEach(m=>{ if(!m.cancelled&&!m.renewedBy&&m.end<=addDays(TODAY,+(S.settings.renewDays||3))&&m.end>=addDays(TODAY,-7)) alerts.push([m.end<=TODAY?'warn':'info',`<b>Fin d'abonnement ${m.end<TODAY?'dépassée':m.end===TODAY?'aujourd\'hui':'dans '+daysDiff(TODAY,m.end)+' j'}</b> · ${esc(cname(m.clientId))} : ${esc(svc(m.serviceId).name)} se termine le ${fmtD(m.end)} (${memberLeft(m)} séance${memberLeft(m)>1?'s':''} restante${memberLeft(m)>1?'s':''})`]) });
  openAdvances().filter(s=>s.dueDate&&s.dueDate<=addDays(TODAY,2)).forEach(s=>alerts.push([s.dueDate<TODAY?'crit':'warn',`<b>Solde d'avance ${s.dueDate<TODAY?'en retard':'attendu'}</b> · ${esc(cname(s.clientId))}, ${s.no} : ${fmtM(s.total-paidFor(s.id))} au ${fmtD(s.dueDate)}`]));
@@ -967,14 +986,18 @@ function buildAlerts(){
 function niceStep(max){const raw=max/4;const p=Math.pow(10,Math.floor(Math.log10(raw)));const n=raw/p;return (n<=1?1:n<=2?2:n<=5?5:10)*p}
 
 /* --- Caisse POS --- */
-function posTotals(){const sub=ui.pos.cart.reduce((a,l)=>a+l.unit*l.qty,0);const total=docTotal(ui.pos.cart);const paid=ui.pos.pays.reduce((a,p)=>a+p.amount,0);return{sub,disc:sub-total,total,paid,rest:total-paid}}
+/* Cagnotte appliquée au ticket en cours (automatique, sauf si la caisse choisit de la garder) */
+const posCag=()=>{const P=ui.pos;return P.clientId&&P.cagOff!==P.clientId?Math.min(cagBal(P.clientId),docTotal(P.cart)):0};
+/* Lignes du ticket avec la cagnotte déduite, en commençant par la ligne la plus chère */
+function posLines(){const L=ui.pos.cart.map(l=>({...l}));let left=posCag();if(left>0)for(const l of [...L].sort((a,b)=>lineTotal(b)-lineTotal(a))){const x=Math.min(left,lineTotal(l));l.discAmt=(l.discAmt||0)+x;left-=x;if(left<=0)break}return L}
+function posTotals(){const sub=ui.pos.cart.reduce((a,l)=>a+l.unit*l.qty,0);const total=docTotal(posLines());const paid=ui.pos.pays.reduce((a,p)=>a+p.amount,0);return{sub,disc:sub-total,total,paid,rest:total-paid}}
 /* --- Caisse POS : ticket à gauche, recherche et catégories à droite --- */
 const posDate=()=>isAdmin()&&ui.pos.date&&ui.pos.date<TODAY?ui.pos.date:TODAY;
 const posBack=()=>posDate()!==TODAY;
 const CAT_ICON={'Soins du corps':'<path d="M12 21c-4-3-7-6-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 4-3 7-7 10z"/><path d="M12 8.5V21"/>','Thérapie':'<circle cx="12" cy="12" r="9"/><path d="M12 7c2 2 2 8 0 10M12 7c-2 2-2 8 0 10M5 12h14"/>','Clubs':'<circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M2 20c0-3 3-5 6-5s6 2 6 5M12 20c0-3 2-5 4-5 3 0 6 2 6 5"/>','Herboristerie':'<path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10Z"/><path d="M2 21c0-3 1.9-5.4 5.1-6C9.5 14.5 12 13 13 12"/>','Autres prestations':'<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>'};
 const catIcon=c=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${CAT_ICON[c]||CAT_ICON['Autres prestations']}</svg>`;
 function posItems(){return [...S.services.filter(s=>s.active).map(s=>({k:'S',id:s.id,code:s.ref||s.id,name:s.name,cat:s.cat,price:s.price,pack:!!s.sessions,pt:priceTxt(s),meta:svcMeta(s)+' · '+staffName(s.staff)})),
-  ...S.products.map(p=>({k:'P',id:p.id,code:p.sku,name:p.name,cat:'Herboristerie',price:p.price,stock:p.stock,pt:p.price?fmtM(p.price):'Prix à renseigner',meta:!p.price?'Non vendable':p.stock>0?'Stock : '+p.stock:'Rupture',sku:p.sku,bar:p.bar}))]}
+  ...S.products.filter(p=>p.active!==false).map(p=>({k:'P',id:p.id,code:p.sku,name:p.name,cat:'Herboristerie',price:p.price,stock:p.stock,pt:p.price?fmtM(p.price):'Prix à renseigner',meta:!p.price?'Non vendable':p.stock>0?'Stock : '+p.stock:'Rupture',sku:p.sku,bar:p.bar}))]}
 function posFind(q){const all=posItems();const t=q.trim().toLowerCase();const norm=x=>String(x||'').toLowerCase().replace(/[\s-]/g,'');
  const exact=all.filter(i=>norm(i.code)===norm(t)||norm(i.id)===norm(t)||(i.bar&&i.bar===t)||i.name.toLowerCase()===t);if(exact.length)return{hits:exact,exact:true};
  return{hits:all.filter(i=>i.name.toLowerCase().includes(t)||norm(i.code).includes(norm(t))||(i.bar||'').includes(t)),exact:false}}
@@ -1019,9 +1042,11 @@ function viewPOS(){
   <div class="tk-lines">${lines}</div>
   ${P.note?`<div class="tk-note">Note : ${esc(P.note)}</div>`:''}
   <div class="tk-foot">
-   <div class="spread note num"><span>${P.cart.length} ligne${P.cart.length>1?'s':''} · ${nArt} article${nArt>1?'s':''}</span><span>${T.disc?'Remises − '+fmtM(T.disc)+' · ':''}HT ${fmtM(docHT(P.cart))}</span></div>
+   <div class="spread note num"><span>${P.cart.length} ligne${P.cart.length>1?'s':''} · ${nArt} article${nArt>1?'s':''}</span><span>${T.disc?'Remises − '+fmtM(T.disc)+' · ':''}HT ${fmtM(docHT(posLines()))}</span></div>
+   ${cagLine()}
    <div class="tk-total"><span>Total</span><b class="num">${fmtM(T.total).replace(' DT','')}</b></div>
    ${overDisc?`<div class="alert crit"><span>Remise supérieure à ${S.perms.discountMax} % : validation d'un administrateur requise.</span></div>`:''}
+   <button class="tk-par ${P.parrainId?'on':''}" data-a="posParM"><span>Parrainage</span><b>${P.parrainId?'Oui · ★ '+esc(cname(P.parrainId)):'Non'}</b></button>
    <div class="tk-actions">${act('posQtyM','Quantité','F4',!sel)}${act('posPriceM','Prix',isAdmin()?'admin':'',!sel||!isAdmin())}${act('posDiscM','Remise','ligne ou ticket',!P.cart.length)}${act('posDel','Supprimer','la ligne',!sel,'danger')}
     ${act('posClientM','Cliente','F7',false)}${act('posNoteM','Note','',false)}${act('park','En attente','F8',!P.cart.length||P.busy)}${act('posCancel','Annuler','la vente',!P.cart.length,'danger')}</div>
    <button class="btn-pay" data-a="posPay" ${!P.cart.length||overDisc||P.busy?'disabled':''}>Payer <small>F12</small></button>
@@ -1039,6 +1064,15 @@ function viewPOS(){
  ${openAdvances().length?advancesCard().replace('style="grid-column:1/2"','style="margin-top:16px"'):''}
  ${P.payOpen&&P.cart.length?posPayOverlay():''}`;
 }
+function cagLine(){const P=ui.pos;const b=P.clientId?cagBal(P.clientId):0;if(!b)return'';const off=P.cagOff===P.clientId;const u=posCag();
+ return `<div class="cag"><span>★ Cagnotte parrainage : <b class="num">${fmtM(b)}</b>${off?' · non utilisée':P.cart.length?` · <b class="num">−${fmtM(u)}</b> sur ce ticket`:' · déduite au prochain article'}</span><button class="btn sm" data-a="cagToggle">${off?'Utiliser':'Garder pour plus tard'}</button></div>`}
+/* Parrainage : Non, ou Oui avec le choix de la marraine */
+function posParModal(){const m=ui.modal,P=ui.pos;const yes=m.yes||!!P.parrainId;
+ return modalWrap('Parrainage',`<div class="note" style="font-size:14px">Cette cliente vient-elle de la part d'une amie ?</div>
+  <div class="par-choice"><button class="btn ${yes?'':'primary'}" data-a="parNo">Non</button><button class="btn ${yes?'primary':''}" data-a="parYes">Oui</button></div>
+  ${yes?`<div class="note">Cliente qui achète : <b>${P.clientId?esc(cname(P.clientId)):'à choisir après'}</b></div>${P.parrainId?`<div class="alert info"><span>★ Marraine : <b>${esc(cname(P.parrainId))}</b>. Elle recevra ${fmtM(PARRAIN_AMT)} dans sa cagnotte quand la vente sera payée.</span></div>`:''}
+  <div class="eyebrow">${P.parrainId?'Changer de marraine':'Qui est la marraine ?'}</div>${clientPickerHTML('pp','')}`:''}<div id="pp-err"></div>`,
+  yes?`<button class="btn" data-a="modal" data-m="newClient" data-from="parrain">${ic('plus')}Ajouter la marraine</button><button class="btn ${P.parrainId?'primary':''}" data-a="closeModal">${P.parrainId?'Valider':'Fermer'}</button>`:`<button class="btn" data-a="closeModal">Fermer</button>`)}
 /* Fenêtre de paiement : paiement rapide par moyen, espèces avec monnaie, ou paiement détaillé */
 function posPayOverlay(){const P=ui.pos;const T=posTotals();const overDisc=false; // pas de plafond de remise (29/10/2026)
  const advAvail=P.clientId?clientAdvBal(P.clientId)-P.pays.filter(p=>p.method===ADV).reduce((a,p)=>a+p.amount,0):0;
@@ -1087,6 +1121,21 @@ function memberHint(cid){const ms=S.memberships.filter(m=>m.clientId===cid&&m.en
 const parkedGet=()=>{try{return JSON.parse(localStorage.getItem('kayani.parked')||'[]')}catch(e){return[]}};
 const parkedSet=a=>{try{localStorage.setItem('kayani.parked',JSON.stringify(a))}catch(e){}};
 
+/* --- Articles : ce qui s'affiche dans la caisse. Archiver retire de la caisse, sans rien effacer. --- */
+const artActive=x=>x.k==='S'?!!x.o.active:x.o.active!==false;
+function artRows(){const q=ui.art.q.trim().toLowerCase();return [...S.services.map(o=>({k:'S',key:'S:'+o.id,o,cat:o.cat,ref:o.ref||''})),...S.products.map(o=>({k:'P',key:'P:'+o.id,o,cat:'Herboristerie',ref:o.sku||''}))]
+ .filter(x=>(ui.art.f==='tous'||(ui.art.f==='actifs')===artActive(x))&&(!q||(x.o.name+' '+x.ref+' '+x.cat).toLowerCase().includes(q)))
+ .sort((a,b)=>a.cat.localeCompare(b.cat,'fr')||a.o.name.localeCompare(b.o.name,'fr'))}
+function setArchived(keys,on){keys.forEach(key=>{const id=key.slice(2);const o=key[0]==='S'?svc(id):prd(id);if(!o)return;const was=key[0]==='S'?!o.active:o.active===false;if(was===on)return;o.active=!on;log(on?'Archivage':'Remise en caisse',o.name)})}
+function viewArticles(){const A=ui.art,rows=artRows();const all=[...S.services.map(o=>({k:'S',o})),...S.products.map(o=>({k:'P',o}))];const nOn=all.filter(artActive).length;
+ A.sel=A.sel.filter(k=>rows.some(x=>x.key===k));const some=A.sel.length;const arch=A.f==='archives';
+ return `<div class="head"><div><h1>Articles</h1><p>Ce qui s'affiche dans la caisse. Un article archivé disparaît de la caisse, mais reste dans la base et dans l'historique.</p></div>
+  <div class="row"><button class="btn primary" data-a="modal" data-m="editService">${ic('plus')}Nouvelle prestation ou offre</button><button class="btn" data-a="modal" data-m="editProduct">${ic('plus')}Nouveau produit</button></div></div>
+ <div class="card"><div class="card-h"><div class="search" style="width:min(320px,100%)">${ic('search')}<input class="input" id="art-q" data-in="artq" placeholder="Nom, code ou catégorie" value="${esc(A.q)}"></div>
+  <div class="chips">${[['actifs','Dans la caisse · '+nOn],['archives','Archivés · '+(all.length-nOn)],['tous','Tous']].map(([k,l])=>`<button class="chip ${A.f===k?'on':''}" data-a="artf" data-f="${k}">${l}</button>`).join('')}</div></div>
+  <div class="row art-bulk"><span class="note">${some?`${some} sélectionné${some>1?'s':''}`:'Cochez plusieurs articles pour les traiter en une fois.'}</span>${arch?'':`<button class="btn sm terra" data-a="artbulk" data-v="1" ${some?'':'disabled'}>Archiver la sélection</button>`}${A.f==='actifs'?'':`<button class="btn sm" data-a="artbulk" data-v="0" ${some?'':'disabled'}>Remettre en caisse</button>`}</div>
+  <div class="tbl-wrap"><table class="art-tbl"><thead><tr><th><input type="checkbox" data-a="artall" aria-label="Tout sélectionner" ${rows.length&&some===rows.length?'checked':''}></th><th>Article</th><th>Catégorie</th><th class="r">Prix</th><th></th></tr></thead><tbody>
+  ${rows.map(x=>{const on=artActive(x);return `<tr ${on?'':'class="art-off"'}><td><input type="checkbox" data-a="artsel" data-id="${x.key}" aria-label="Sélectionner ${esc(x.o.name)}" ${A.sel.includes(x.key)?'checked':''}></td><td><b>${esc(x.o.name)}</b><div class="note">${esc(x.ref)}${x.k==='S'&&x.o.sessions?' · '+x.o.sessions+' séances':''}${on?'':' · archivé'}</div></td><td class="v-${volet(x.cat)}"><span class="vdot"></span>${esc(x.cat)}</td><td class="r num nw">${x.k==='S'?priceTxt(x.o):x.o.price?fmtM(x.o.price):'À saisir'}</td><td><div class="row" style="flex-wrap:nowrap;gap:6px;justify-content:flex-end"><button class="btn sm" data-a="modal" data-m="${x.k==='S'?'editService':'editProduct'}" data-id="${x.o.id}">Modifier</button><button class="btn sm ${on?'':'primary'}" data-a="artarch" data-id="${x.key}" data-v="${on?1:0}">${on?'Archiver':'Remettre en caisse'}</button></div></td></tr>`}).join('')||`<tr><td colspan="5" class="muted">${arch?'Aucun article archivé.':'Aucun article ne correspond.'}</td></tr>`}</tbody></table></div></div>`}
 /* --- Catalogue --- */
 function viewCatalogue(){
  const t=ui.cat.tab,q=ui.cat.q.toLowerCase();
@@ -1102,7 +1151,7 @@ function viewCatalogue(){
  } else if(t==='produits'){
   const rows=S.products.filter(p=>!q||(p.name+p.sku+p.cat+p.supplier+p.bar).toLowerCase().includes(q));
   body=`<table><thead><tr><th>SKU</th><th>Produit</th><th>Catégorie</th><th>Fournisseur</th>${isAdmin()?'<th class="r">Achat</th>':''}<th class="r">Vente</th>${isAdmin()?'<th class="r">Marge</th>':''}<th class="r">Stock</th><th>Lot · péremption</th><th>État</th>${can('stock')?'<th></th>':''}</tr></thead><tbody>
-  ${rows.map(p=>{const st=!p.price?'<span class="pill p-warn">À compléter</span>':p.stock<=0?'<span class="pill p-crit">Rupture</span>':p.stock<=p.thr?'<span class="pill p-warn">Stock faible</span>':'<span class="pill p-good">En stock</span>';const exp=p.expiry&&p.expiry<=addDays(TODAY,30);
+  ${rows.map(p=>{const st=p.active===false?'<span class="pill p-neutral">Archivé</span>':!p.price?'<span class="pill p-warn">À compléter</span>':p.stock<=0?'<span class="pill p-crit">Rupture</span>':p.stock<=p.thr?'<span class="pill p-warn">Stock faible</span>':'<span class="pill p-good">En stock</span>';const exp=p.expiry&&p.expiry<=addDays(TODAY,30);
   return `<tr><td class="num muted">${p.sku}${p.bar?`<div class="note">${p.bar}</div>`:''}</td><td><b>${esc(p.name)}</b></td><td>${p.cat}</td><td>${esc(p.supplier)}</td>${isAdmin()?`<td class="r num muted">${fmtM(p.buy)}</td>`:''}<td class="r num">${p.price?fmtM(p.price):'<span style="color:var(--warn)">À saisir</span>'}</td>${isAdmin()?`<td class="r num">${p.price&&p.buy?pct(p.price-p.buy,p.price).toLocaleString('fr-FR')+' %':'—'}</td>`:''}<td class="r num"><b>${p.stock}</b><div class="note">seuil ${p.thr}</div></td><td>${p.lot||'—'}<div class="note" style="${exp?'color:var(--warn);font-weight:600':''}">${p.expiry?fmtD(p.expiry):'Sans date'}</div></td><td>${st}</td>${can('stock')?`<td><div class="row" style="flex-wrap:nowrap;gap:6px"><button class="btn sm" data-a="modal" data-m="editProduct" data-id="${p.id}">Modifier</button><button class="btn sm" data-a="modal" data-m="stockMove" data-id="${p.id}">Mouvement</button></div></td>`:''}</tr>`}).join('')}</tbody></table>
   ${isAdmin()?`<div class="note" style="padding-top:10px">Valeur du stock au prix d'achat : <b class="num">${fmtM(S.products.reduce((a,p)=>a+p.buy*p.stock,0))}</b></div>`:''}`;
  } else {
@@ -1120,13 +1169,13 @@ function viewClientsList(){
  const q=ui.cli.q.toLowerCase(),seg=ui.cli.seg;
  let rows=S.clients.map(c=>({c,st:clientStats(c)}));
  const bdaySoon=c=>{if(!c.birth)return false;for(let i=0;i<30;i++){if(addDays(TODAY,i).slice(5)===c.birth.slice(5))return true}return false};
- rows=rows.filter(({c,st})=>(!q||(c.first+' '+c.last+c.phone+c.email).toLowerCase().includes(q))&&(seg==='tous'||(seg==='reg'&&st.visits>=6)||(seg==='inactifs'&&(!st.last||st.last<addDays(TODAY,-45)))||(seg==='anniv'&&bdaySoon(c))||(seg==='solde'&&st.due>0)||(seg==='nouveaux'&&c.created>=addDays(TODAY,-30))||(seg==='avance'&&clientAdvBal(c.id)>0)));
+ rows=rows.filter(({c,st})=>(!q||(c.first+' '+c.last+c.phone+c.email).toLowerCase().includes(q))&&(seg==='tous'||(seg==='reg'&&st.visits>=6)||(seg==='inactifs'&&(!st.last||st.last<addDays(TODAY,-45)))||(seg==='anniv'&&bdaySoon(c))||(seg==='solde'&&st.due>0)||(seg==='nouveaux'&&c.created>=addDays(TODAY,-30))||(seg==='avance'&&clientAdvBal(c.id)>0)||(seg==='parrains'&&isParrain(c.id))));
  const per=8,pages=Math.max(1,Math.ceil(rows.length/per));ui.cli.page=Math.min(ui.cli.page,pages);const slice=rows.slice((ui.cli.page-1)*per,ui.cli.page*per);
- const segs=[['tous','Tous'],['reg','Réguliers'],['nouveaux','Nouveaux (30 j)'],['inactifs','Inactifs (45 j)'],['anniv','Anniversaire < 30 j'],['solde','Solde dû'],['avance','Avance disponible']];
+ const segs=[['tous','Tous'],['reg','Réguliers'],['nouveaux','Nouveaux (30 j)'],['inactifs','Inactifs (45 j)'],['anniv','Anniversaire < 30 j'],['solde','Solde dû'],['avance','Avance disponible'],['parrains','★ Marraines']];
  return `<div class="head"><div><h1>Clients</h1><p>Fiche commerciale uniquement : aucune note thérapeutique ni donnée de santé n'est enregistrée ici.</p></div><div class="row">${cliTabs()}<button class="btn primary" data-a="modal" data-m="newClient">${ic('plus')}Nouveau client</button></div></div>
  <div class="card"><div class="card-h"><div class="search" style="width:min(360px,100%)">${ic('search')}<input class="input" id="cli-q" data-in="cliq" placeholder="Nom, téléphone ou e-mail" value="${esc(ui.cli.q)}"></div><div class="chips">${segs.map(([k,l])=>`<button class="chip ${seg===k?'on':''}" data-a="cliseg" data-s="${k}">${l}</button>`).join('')}</div></div>
  <div class="tbl-wrap"><table><thead><tr><th>Client</th><th>Téléphone</th><th class="r">Visites</th><th>Dernière visite</th>${FEATURES.agenda?'<th>Prochain RDV</th>':''}<th>Forfaits</th><th class="r">Avance dispo.</th><th class="r">Solde dû</th></tr></thead><tbody>
- ${slice.map(({c,st})=>{const ms=S.memberships.filter(m=>m.clientId===c.id&&m.end>=TODAY);return `<tr class="click" data-a="modal" data-m="client" data-id="${c.id}"><td><b>${esc(c.first+' '+c.last)}</b><div class="note">${c.id} · ${esc(c.email)}</div></td><td class="num">${esc(c.phone)}</td><td class="r num">${st.visits}</td><td class="num">${fmtD(st.last)}</td>${FEATURES.agenda?`<td class="num">${fmtD(st.next)}</td>`:''}<td>${ms.map(m=>`<span class="pill p-sage">${memberLeft(m)} séance${memberLeft(m)>1?'s':''}</span>`).join(' ')||'<span class="muted">—</span>'}</td><td class="r num" style="${clientAdvBal(c.id)?'color:var(--good);font-weight:600':''}">${fmtM(clientAdvBal(c.id))}</td><td class="r num" style="${st.due?'color:var(--terra);font-weight:600':''}">${fmtM(st.due)}</td></tr>`}).join('')||'<tr><td colspan="8" class="muted">Aucun client ne correspond.</td></tr>'}
+ ${slice.map(({c,st})=>{const ms=S.memberships.filter(m=>m.clientId===c.id&&m.end>=TODAY);return `<tr class="click" data-a="modal" data-m="client" data-id="${c.id}"><td>${star(c.id)}<b>${esc(c.first+' '+c.last)}</b><div class="note">${c.id} · ${esc(c.email)}</div>${isParrain(c.id)?`<div class="note par-note">${parSales(c.id).length} amie${parSales(c.id).length>1?'s':''} · cagnotte ${fmtM(cagBal(c.id))}</div>`:''}</td><td class="num">${esc(c.phone)}</td><td class="r num">${st.visits}</td><td class="num">${fmtD(st.last)}</td>${FEATURES.agenda?`<td class="num">${fmtD(st.next)}</td>`:''}<td>${ms.map(m=>`<span class="pill p-sage">${memberLeft(m)} séance${memberLeft(m)>1?'s':''}</span>`).join(' ')||'<span class="muted">—</span>'}</td><td class="r num" style="${clientAdvBal(c.id)?'color:var(--good);font-weight:600':''}">${fmtM(clientAdvBal(c.id))}</td><td class="r num" style="${st.due?'color:var(--terra);font-weight:600':''}">${fmtM(st.due)}</td></tr>`}).join('')||'<tr><td colspan="8" class="muted">Aucun client ne correspond.</td></tr>'}
  </tbody></table></div>
  <div class="pager"><span>${rows.length} client${rows.length>1?'s':''}</span><span class="row"><button class="btn sm" data-a="clipage" data-d="-1" ${ui.cli.page<=1?'disabled':''} aria-label="Page précédente">${ic('chev')}</button>Page ${ui.cli.page} / ${pages}<button class="btn sm" data-a="clipage" data-d="1" ${ui.cli.page>=pages?'disabled':''} aria-label="Page suivante">${ic('chevr')}</button></span></div></div>
  ${(()=>{const act=S.memberships.filter(m=>!m.cancelled&&m.end>=addDays(TODAY,-30)).sort((a,b)=>a.end.localeCompare(b.end));return `<div class="card" style="margin-top:16px"><div class="card-h"><div><h3>Forfaits et abonnements</h3><div class="note">Séances restantes par cliente. Une séance se décompte depuis la caisse : choisissez la cliente, puis « Utiliser une séance ».</div></div><span class="pill p-neutral">${act.length}</span></div><div class="tbl-wrap"><table><thead><tr><th>Client</th><th>Formule</th><th>Période</th><th class="r">Utilisées</th><th>Statut</th></tr></thead><tbody>${act.map(m=>`<tr class="click" data-a="modal" data-m="client" data-id="${m.clientId}"><td>${esc(cname(m.clientId))}</td><td>${esc(svc(m.serviceId).name)}</td><td class="num">${fmtD(m.start)} → ${fmtD(m.end)}</td><td class="r num">${m.used} / ${m.included}</td><td>${memberLeft(m)<=0?'<span class="pill p-neutral">Épuisé</span>':m.end<TODAY?'<span class="pill p-neutral">Expiré</span>':m.end<=addDays(TODAY,7)?'<span class="pill p-warn">Expire bientôt</span>':'<span class="pill p-good">Actif</span>'}</td></tr>`).join('')||'<tr><td colspan="5" class="note">Aucun forfait en cours.</td></tr>'}</tbody></table></div></div>`})()}`;
@@ -1937,7 +1986,7 @@ function catalogPrintModal(){const r=periodAt('mois',TODAY);return modalWrap('Im
  <div class="field"><span class="note" style="font-weight:600">Activités</span><div class="row">${[...SERVICE_CATS,'Herboristerie'].map(c=>`<label class="row note"><input type="checkbox" class="cp-cat" value="${c}" checked> ${c}</label>`).join('')}</div></div>
  ${isAdmin()?`<label class="row note"><input type="checkbox" id="cp-sales" checked> Ajouter les quantités vendues et le chiffre d'affaires de la période</label>`:''}<label class="row note"><input type="checkbox" id="cp-arch"> Inclure les prestations archivées</label>`,`<button class="btn" data-a="closeModal">Annuler</button><button class="btn primary" data-a="doPrintCatalog">${ic('print')}Imprimer</button>`)}
 function catalogPrintHTML(o){const r={from:o.from,to:o.to};const ls=linesIn(r);const sold={};ls.forEach(l=>{const k=l.kind+l.refId;sold[k]=sold[k]||{q:0,v:0};sold[k].q+=l.qty;sold[k].v+=lineHT(l)});
- const svcs=S.services.filter(s=>(o.arch||s.active)&&o.cats.includes(s.cat));const prods=o.cats.includes('Herboristerie')?S.products.filter(p=>p.price>0):[];
+ const svcs=S.services.filter(s=>(o.arch||s.active)&&o.cats.includes(s.cat));const prods=o.cats.includes('Herboristerie')?S.products.filter(p=>p.price>0&&(o.arch||p.active!==false)):[];
  const th=o.sales?'<th class="r">Vendus</th><th class="r">CA HT</th>':'';const td=k=>o.sales?`<td class="r">${(sold[k]||{}).q||0}</td><td class="r">${fmtM((sold[k]||{}).v||0)}</td>`:'';
  return docHead('Catalogue des prestations','Tarifs en vigueur au '+fmtD(TODAY)+(o.sales?' · ventes du '+fmtD(o.from)+' au '+fmtD(o.to):''))+o.cats.filter(c=>c!=='Herboristerie').map(c=>{const L=svcs.filter(s=>s.cat===c);return L.length?`<h3>${esc(c)}</h3><table><thead><tr><th>Prestation</th><th>Description</th><th>Format</th><th class="r">Prix TTC</th>${th}</tr></thead><tbody>${L.map(s=>`<tr><td><b>${esc(s.name)}</b></td><td style="font-size:11.5px">${esc(s.desc||'')}</td><td style="font-size:11.5px">${esc(svcMeta(s))}${s.cap?' · '+s.cap+' places':''}</td><td class="r nw">${priceTxt(s)}</td>${td('S'+s.id)}</tr>`).join('')}</tbody></table>`:''}).join('')+(prods.length?`<h3>Herboristerie</h3><table><thead><tr><th>Produit</th><th>Catégorie</th><th class="r">Prix TTC</th>${th}</tr></thead><tbody>${prods.map(p=>`<tr><td><b>${esc(p.name)}</b></td><td>${esc(p.cat)}</td><td class="r nw">${fmtM(p.price)}</td>${td('P'+p.id)}</tr>`).join('')}</tbody></table>`:'')+`<p style="font-size:11px;color:#7A6654;margin-top:12px">Prix TTC en dinars tunisiens, susceptibles d'évoluer.</p></div>`}
 /* --- Journal des ventes --- */
@@ -2125,7 +2174,7 @@ function ticketHTML(s,change=0){
  <div class="c b">${off?'*** VENTE ANNULÉE ***':rest>0?'REÇU D\'AVANCE':'TICKET DE CAISSE'}</div>${off&&s.cancel?`<div class="c s">Annulée le ${fmtD(s.cancel.date)} ${s.cancel.time||''}</div>`:''}
  ${ln('N°',esc(s.no))}${ln('Date',fmtD(s.date)+' '+(s.time||''))}${s.backdated?`<div class="s">Saisie le ${fmtD(s.entered.slice(0,10))} (régularisation)</div>`:''}${ln('Caisse',esc(userName(s.user)))}${s.clientId?ln('Client',esc(cname(s.clientId))):''}<hr>
  ${s.lines.map(l=>`<div class="b">${esc(l.name)}</div>${ln(`${l.qty} × ${n(l.unit)}${l.disc?' −'+l.disc+'%':''}`,n(lineTotal(l)))}`).join('')}<hr>
- ${disc>0?ln('Remises','−'+n(disc)):''}${ln('Total HT',n(docHT(s.lines)))}${taxBreakdown(s.lines).filter(([r])=>+r>0).map(([r,o])=>ln('TVA '+String(r).replace('.',',')+' %',n(o.tva))).join('')}
+ ${disc>0?ln('Remises','−'+n(disc)):''}${s.cagUsed?ln('dont cagnotte parrainage','−'+n(s.cagUsed)):''}${ln('Total HT',n(docHT(s.lines)))}${taxBreakdown(s.lines).filter(([r])=>+r>0).map(([r,o])=>ln('TVA '+String(r).replace('.',',')+' %',n(o.tva))).join('')}
  ${ln('TOTAL TTC',n(s.total)+' DT','tot')}<hr>
  ${pays.map(p=>ln(esc(p.amount<0?'Remboursé ('+p.method+')':p.method),n(p.amount))).join('')}${change>0?ln('Monnaie rendue',n(change)):''}
  ${rest>0?ln('Reste à payer',n(rest)+' DT','b')+(s.dueDate?`<div class="s">À régler avant le ${fmtD(s.dueDate)}</div>`:''):''}
@@ -2156,6 +2205,7 @@ function viewModal(){
   </div></div>`;
   return modalWrap(m.view?'Ticket '+esc(s.no):restR>0?'Vente avec avance enregistrée':'Vente enregistrée',`${m.view?(s.seller?`<div class="note">Vendu par ${esc(s.seller)}${s.note?' · '+esc(s.note):''}</div>`:''):`<div class="alert info"><span>Stock mis à jour, ${pays.length} paiement${pays.length>1?'s':''} enregistré${pays.length>1?'s':''}${pays.some(p=>p.method==='Espèces')?', mouvement de caisse créé':''}.${m.change>0?` <b>Monnaie à rendre : ${fmtM(m.change)}</b>`:''}</span></div>`}
   ${off?`<div class="alert crit"><span><b>Vente annulée</b>${s.cancel?` le ${fmtD(s.cancel.date)} à ${s.cancel.time} par ${esc(userName(s.cancel.user))} · motif : ${esc(s.cancel.reason)}${s.cancel.refund?` · remboursé ${fmtM(s.cancel.refund)} (${esc(s.cancel.method)})`:''}${s.cancel.advance?` · ${fmtM(s.cancel.advance)} recrédités sur l'avance`:''}`:''}.</span></div>`:choice}<div class="tk-prev">${ticketHTML(s,m.change||0)}</div>`,`${!off?`<button class="btn danger" data-a="modal" data-m="cancelSale" data-id="${s.id}" ${can('refund')?'':'disabled title="Réservé à l\'administrateur"'}>Annuler la vente</button>`:off&&m.view?`<button class="btn" data-a="printTicket" data-id="${s.id}">Imprimer</button>`:''}${m.view&&restR>0&&s.clientId?`<button class="btn" data-a="modal" data-m="paySale" data-id="${s.id}">Encaisser le solde</button>`:''}${!off&&(isAdmin()||s.date===TODAY)?`<button class="btn" data-a="modal" data-m="editSale" data-id="${s.id}">Modifier</button>`:''}<button class="btn ${m.view?'primary':''}" data-a="closeModal">${m.view?'Fermer':'Nouvelle vente'}</button>`,true)}
+ if(m.type==='posPar')return posParModal();
  if(['posQty','posPrice','posDisc','posClient','posNote'].includes(m.type))return posLineModal(m.type);
  if(m.type==='editSale'){const s=S.sales.find(x=>x.id===m.id);const inv=invoiceOf(s.id);const adv=S.payments.some(p=>p.saleId===s.id&&p.method===ADV);const lock=inv?'Une facture a été émise pour cette vente : la cliente ne peut plus être changée (faire un avoir).':adv?'Cette vente a été réglée avec l\'avance de la cliente : la cliente ne peut pas être changée.':'';
   return modalWrap('Modifier la vente '+esc(s.no),`<div class="note">${fmtD(s.date)} ${esc(s.time||'')} · ${esc(s.lines.map(l=>l.name).join(', '))} · ${fmtM(s.total)}</div>
@@ -2195,6 +2245,8 @@ function viewModal(){
   const timeline=[...st.sales.map(s=>({d:s.date+s.time,h:`<b>${s.no}</b> · ${esc(s.lines.map(l=>l.name).join(', '))}`,v:fmtM(s.total),tag:s.total-paidFor(s.id)>0?'<span class="pill p-warn">Solde dû</span>':''})),...bk.map(b=>({d:b.date+hm(b.start),h:`Rendez-vous · ${b.serviceId?esc(svc(b.serviceId).name):''}`,v:'',tag:pill(b.status)}))].sort((a,b)=>b.d.localeCompare(a.d)).slice(0,12);
   return modalWrap(esc(c.first+' '+c.last),`<div class="grid3"><div class="kpi"><div class="eyebrow">Visites</div><div class="v num">${st.visits}</div></div><div class="kpi"><div class="eyebrow">Dernière visite</div><div class="v num" style="font-size:16px">${fmtD(st.last)}</div></div><div class="kpi"><div class="eyebrow">Solde dû</div><div class="v num" style="font-size:16px;${st.due?'color:var(--terra)':''}">${fmtM(st.due)}</div></div></div>
   ${S.advances.some(a=>a.clientId===c.id)?`<div><div class="eyebrow" style="margin-bottom:6px">Avances · disponible ${fmtM(clientAdvBal(c.id))}</div>${S.advances.filter(a=>a.clientId===c.id).map(a=>`<div class="spread" style="padding:4px 0"><span><a href="#" data-a="modal" data-m="advance" data-id="${a.id}">${a.no}</a> · ${fmtD(a.date)} · ${esc(a.purpose)}</span><span class="row" style="gap:8px"><b class="num">${fmtM(advBal(a))}</b> / ${fmtM(a.amount)} ${pill(advStatus(a))}</span></div>`).join('')}</div>`:''}
+  ${isParrain(c.id)?`<div><div class="eyebrow" style="margin-bottom:6px">★ Parrainage · cagnotte disponible ${fmtM(cagBal(c.id))}</div>${parSales(c.id).map(s=>`<div class="spread" style="padding:4px 0"><span>${fmtD(s.date)} · ${esc(cname(s.clientId))}</span><b class="num">${s.total>0&&paidFor(s.id)>=s.total?'+'+fmtM(s.parrainAmt):'<span class="pill p-warn">En attente du paiement</span>'}</b></div>`).join('')}${liveSales().filter(s=>s.cagBy===c.id).map(s=>`<div class="spread" style="padding:4px 0"><span>${fmtD(s.date)} · utilisée sur ${esc(s.no)}</span><b class="num">−${fmtM(s.cagUsed)}</b></div>`).join('')}</div>`:''}
+  ${(()=>{const p=st.sales.find(s=>s.parrainId);return p?`<div class="note">Envoyée par ★ <b>${esc(cname(p.parrainId))}</b></div>`:''})()}
   <div class="grid2 note"><div>Téléphone : <b>${esc(c.phone)}</b><br>E-mail : ${esc(c.email)}<br>Contact préféré : ${c.contact}</div><div>Client depuis le ${fmtD(c.created)}<br>Naissance : ${c.birth?fmtD(c.birth):'non renseignée'}<br>Consentement rappels : ${c.consent?'oui':'non'}</div></div>
   ${c.notes?`<div class="alert info"><span>${esc(c.notes)}</span></div>`:''}
   ${ms.length?`<div><div class="eyebrow" style="margin-bottom:6px">Abonnements et forfaits</div>${ms.map(x=>`<div class="spread" style="padding:4px 0"><span>${esc(svc(x.serviceId).name)} · jusqu'au ${fmtD(x.end)}</span><b>${memberLeft(x)} / ${x.included} restantes</b></div>`).join('')}</div>`:''}
@@ -2212,7 +2264,7 @@ function viewModal(){
   <div class="note">${esc(cname(s.clientId))} · ${esc(s.lines.map(l=>l.name).join(', '))}${s.dueDate?' · solde attendu le '+fmtD(s.dueDate):''}</div>
   <div class="grid2"><div class="field"><label for="ps-method">Moyen</label><select class="input" id="ps-method">${METHODS.map(x=>`<option>${x}</option>`).join('')}${clientAdvBal(s.clientId)>0?`<option value="${ADV}">Avance client (${fmtM(clientAdvBal(s.clientId))})</option>`:''}</select></div><div class="field"><label for="ps-amount">Montant (DT)</label><input class="input num" id="ps-amount" value="${toInput(due)}" inputmode="decimal"></div></div><div id="ps-err"></div><div class="note">Vous pouvez aussi encaisser un versement partiel : le reste restera suivi.</div>`,`<button class="btn" data-a="closeModal">Annuler</button><button class="btn primary" data-a="doPaySale" data-id="${s.id}" data-key="${uid('k')}">Encaisser</button>`)}
  if(m.type==='quote'){const q=S.quotes.find(x=>x.id===m.id);return modalWrap('Devis '+q.no,paperDoc('Devis',q.no,q.date,q.clientId,q.lines,`<div>Valable jusqu'au ${fmtD(q.valid)}</div>`)+`<div class="note"><b>Conditions :</b> ${esc(q.terms)}</div>`,`<button class="btn" disabled title="Génération PDF côté serveur en phase 3">PDF</button><button class="btn primary" data-a="closeModal">Fermer</button>`,true)}
- if(m.type==='newQuote'){const lines=m.lines||[];const opts=[...S.services.filter(s=>s.active).map(s=>`<option value="S:${s.id}">${esc(s.name)} · ${fmtM(s.price)}</option>`),...S.products.map(p=>`<option value="P:${p.id}">${esc(p.name)} · ${fmtM(p.price)}</option>`)].join('');
+ if(m.type==='newQuote'){const lines=m.lines||[];const opts=[...S.services.filter(s=>s.active).map(s=>`<option value="S:${s.id}">${esc(s.name)} · ${fmtM(s.price)}</option>`),...S.products.filter(p=>p.active!==false).map(p=>`<option value="P:${p.id}">${esc(p.name)} · ${fmtM(p.price)}</option>`)].join('');
   return modalWrap('Nouveau devis',`<div class="grid2"><div class="field"><label for="nq-client">Client</label><select class="input" id="nq-client">${S.clients.map(c=>`<option value="${c.id}" ${m.clientId===c.id?'selected':''}>${esc(c.first+' '+c.last)}</option>`).join('')}</select></div><div class="field"><label for="nq-valid">Validité (jours)</label><input class="input num" id="nq-valid" value="30"></div></div>
   <div class="row" style="flex-wrap:nowrap"><select class="input" id="nq-item">${opts}</select><input class="input num" id="nq-qty" value="1" style="width:64px" aria-label="Quantité"><button class="btn" data-a="nqAdd">Ajouter</button></div>
   <div class="tbl-wrap"><table><tbody>${lines.map((l,i)=>`<tr><td>${esc(l.name)}</td><td class="r num">${l.qty} × ${fmtM(l.unit)}</td><td class="r num">${fmtM(lineTotal(l))}</td><td><button class="btn ghost sm" data-a="nqRm" data-i="${i}" aria-label="Retirer">${ic('x')}</button></td></tr>`).join('')||'<tr><td class="muted">Ajoutez au moins une ligne.</td></tr>'}</tbody></table></div>
@@ -2315,7 +2367,7 @@ function viewModal(){
 }
 
 /* ---------- Rendu ---------- */
-const VIEWS={dashboard:viewDashboard,pos:viewPOS,ventes:viewVentes,avances:viewAvances,catalogue:viewCatalogue,clients:viewClients,documents:viewDocuments,caisse:viewCaisse,depenses:viewCaisse,compta:viewCompta,credits:viewCredits,clubs:viewClubs,equipe:viewTeam,agenda:viewAgenda,rapports:viewRapports,parametres:viewParametres,journal:viewJournal2};
+const VIEWS={dashboard:viewDashboard,pos:viewPOS,ventes:viewVentes,avances:viewAvances,catalogue:viewCatalogue,articles:viewArticles,clients:viewClients,documents:viewDocuments,caisse:viewCaisse,depenses:viewCaisse,compta:viewCompta,credits:viewCredits,clubs:viewClubs,equipe:viewTeam,agenda:viewAgenda,rapports:viewRapports,parametres:viewParametres,journal:viewJournal2};
 function render(){
  const ae=document.activeElement;const fid=ae&&ae.id;let ss=null,se=null;try{ss=ae.selectionStart;se=ae.selectionEnd}catch(e){}
  const app=document.getElementById('app');
@@ -2621,12 +2673,21 @@ const A={
  printCashRecap:()=>{printHTML(cashRecapPrint(),'a4')},
  possel:(d,el,e)=>{if(e&&e.target.closest('.qty'))return;ui.pos.sel=+d.i;render()},
  posclearq:()=>{ui.pos.q='';render();const el=document.getElementById('pos-q');if(el)el.focus()},
- posPay:()=>{const P=ui.pos;if(!P.cart.length)return;P.payOpen=true;P.cashMode=false;render()},
+ posPay:()=>{const P=ui.pos;if(!P.cart.length)return;if(!parGuard())return;P.payOpen=true;P.cashMode=false;render()},
+ posParM:()=>{ui.modal={type:'posPar'};render()},
+ parNo:()=>{ui.pos.parrainId='';ui.modal=null;render()},
+ parYes:()=>{ui.modal={type:'posPar',yes:true};render();const el=document.getElementById('pp-q');if(el)el.focus()},
+ cagToggle:()=>{const P=ui.pos;P.cagOff=P.cagOff===P.clientId?'':P.clientId;P.pays=[];render()},
+ artf:d=>{ui.art.f=d.f;ui.art.sel=[];render()},
+ artsel:d=>{const a=ui.art.sel;const i=a.indexOf(d.id);if(i>=0)a.splice(i,1);else a.push(d.id);render()},
+ artall:()=>{const ids=artRows().map(x=>x.key);ui.art.sel=ids.every(k=>ui.art.sel.includes(k))?[]:ids;render()},
+ artarch:d=>{if(!can('catalogEdit'))return;const on=d.v==='1';setArchived([d.id],on);ui.art.sel=ui.art.sel.filter(k=>k!==d.id);toast(on?'Article archivé : il n\'apparaît plus dans la caisse.':'Article remis dans la caisse.')},
+ artbulk:d=>{if(!can('catalogEdit')||!ui.art.sel.length)return;const on=d.v==='1',n=ui.art.sel.length;if(!confirm2('artbulk'+d.v,`Cliquez de nouveau pour ${on?'archiver':'remettre en caisse'} ${n} article${n>1?'s':''}.`))return;setArchived(ui.art.sel,on);ui.art.sel=[];toast(`${n} article${n>1?'s':''} ${on?'archivé':'remis en caisse'}${on&&n>1?'s':''}.`)},
  posPayClose:()=>{Object.assign(ui.pos,{payOpen:false,cashMode:false,tendered:''});render()},
  posPayBg:(d,el,e)=>{if(e.target===el)A.posPayClose()},
  posQtyM:()=>{ui.modal={type:'posQty'};render()},posPriceM:()=>{if(!isAdmin())return;ui.modal={type:'posPrice'};render()},posDiscM:()=>{ui.modal={type:'posDisc'};render()},posClientM:()=>{ui.modal={type:'posClient'};render()},posNoteM:()=>{ui.modal={type:'posNote'};render()},
  posDel:()=>{const P=ui.pos;if(P.sel>=0&&P.cart[P.sel]){P.cart.splice(P.sel,1);P.pays=[];P.sel=P.cart.length-1}render()},
- posCancel:()=>{if(!confirm2('poscancel','Cliquez de nouveau sur « Annuler » pour vider le ticket.'))return;Object.assign(ui.pos,{cart:[],pays:[],amount:'',key:null,mode:'complet',due:'',note:'',clientId:'',payOpen:false,cashMode:false,detail:false});render()},
+ posCancel:()=>{if(!confirm2('poscancel','Cliquez de nouveau sur « Annuler » pour vider le ticket.'))return;Object.assign(ui.pos,{cart:[],pays:[],amount:'',key:null,mode:'complet',due:'',note:'',clientId:'',parrainId:'',cagOff:'',payOpen:false,cashMode:false,detail:false});render()},
  posSetQty:()=>{const P=ui.pos;const l=P.cart[P.sel];const n=parseInt(val('pq-v'));if(!(n>=1)){toast('Quantité invalide.',true);return}if(l.kind==='P'&&n>prd(l.refId).stock){toast('Stock insuffisant.',true);return}l.qty=n;P.pays=[];ui.modal=null;render()},
  posSetPrice:()=>{if(!isAdmin())return;const P=ui.pos;const l=P.cart[P.sel];const v=parseM(val('pp-v'));if(isNaN(v)||v<0){toast('Prix invalide.',true);return}if(!l.listUnit)l.listUnit=l.unit;l.unit=v;l.priceEdited=v!==l.listUnit;P.pays=[];ui.modal=null;render()},
  posSetDisc:d=>{const P=ui.pos;const type=val('pd-type')||'pct';const lines=d.all?P.cart:[P.cart[P.sel]].filter(Boolean);if(!lines.length)return;
@@ -2638,8 +2699,10 @@ const A={
   const h=document.getElementById('es-client');if(h){const none=(document.getElementById('es-none')||{}).checked;const nc=none?null:(h.value||s.clientId||null);if(nc!==s.clientId){ch.push('cliente : '+cname(s.clientId)+' → '+cname(nc));S.memberships.filter(m=>m.saleId===s.id).forEach(m=>m.clientId=nc||m.clientId);s.clientId=nc}}
   const note=val('es-note');if(note!==(s.note||'')){ch.push('note : '+(s.note||'—')+' → '+(note||'—'));s.note=note}
   if(ch.length){log('Vente modifiée',`${s.no} · ${ch.join(' ; ')}`);s.edited=TODAY}ui.modal=null;render();toast(ch.length?'Vente '+s.no+' mise à jour : '+cname(s.clientId)+'.':'Aucun changement.')},
- posNoClient:()=>{const P=ui.pos;P.clientId='';P.pays=P.pays.filter(p=>p.method!==ADV);ui.modal=null;render()},
- cpickChoose:d=>{if(d.px==='es'){const h=document.getElementById('es-client');if(h)h.value=d.id;const r=document.getElementById('es-res');if(r)r.innerHTML=`<div class="pick-sel">${esc(cname(d.id))} sélectionnée</div>`;const q=document.getElementById('es-q');if(q)q.value=cname(d.id);return}const P=ui.pos;P.clientId=d.id;P.pays=P.pays.filter(p=>p.method!==ADV);if(P.method===ADV)P.method='Espèces';ui.modal=null;render()},
+ posNoClient:()=>{const P=ui.pos;P.clientId='';P.pays=[];ui.modal=null;render()},
+ cpickChoose:d=>{if(d.px==='es'){const h=document.getElementById('es-client');if(h)h.value=d.id;const r=document.getElementById('es-res');if(r)r.innerHTML=`<div class="pick-sel">${esc(cname(d.id))} sélectionnée</div>`;const q=document.getElementById('es-q');if(q)q.value=cname(d.id);return}
+  if(d.px==='pp'){const e=ui.pos.clientId?parError(ui.pos.clientId,d.id):'';if(e){showErr('pp-err',e);return}ui.pos.parrainId=d.id;ui.modal=null;render();return}
+  const P=ui.pos;P.clientId=d.id;P.pays=[];if(P.method===ADV)P.method='Espèces';ui.modal=null;render()},
  posSetClient:()=>{const P=ui.pos;P.clientId=val('pc-client');P.pays=P.pays.filter(p=>p.method!==ADV);if(P.method===ADV)P.method='Espèces';ui.modal=null;render()},
  posSetNote:()=>{ui.pos.note=val('pn-note');ui.modal=null;render()},
  posdatetoday:()=>{ui.pos.date='';render()},
@@ -2665,12 +2728,12 @@ const A={
  cashcancel:()=>{ui.pos.cashMode=false;ui.pos.tendered='';render()},
  paydetail:()=>{const P=ui.pos;P.detail=!P.detail;P.cashMode=false;render()},
  park:()=>{const P=ui.pos;if(!P.cart.length||P.busy)return;if(P.pays.length){toast('Retirez d\'abord les paiements déjà saisis.',true);return}
-  const a=parkedGet();a.unshift({id:uid('W'),at:hm(nowMin()),date:TODAY,user:ui.user.id,clientId:P.clientId||'',cart:P.cart});parkedSet(a);
-  Object.assign(P,{cart:[],pays:[],amount:'',key:null,clientId:'',mode:'complet',due:'',cashMode:false,tendered:'',detail:false});toast('Vente mise en attente. Reprenez-la en touchant son étiquette « En attente ».')},
+  const a=parkedGet();a.unshift({id:uid('W'),at:hm(nowMin()),date:TODAY,user:ui.user.id,clientId:P.clientId||'',parrainId:P.parrainId||'',cart:P.cart});parkedSet(a);
+  Object.assign(P,{cart:[],pays:[],amount:'',key:null,clientId:'',parrainId:'',cagOff:'',mode:'complet',due:'',cashMode:false,tendered:'',detail:false});toast('Vente mise en attente. Reprenez-la en touchant son étiquette « En attente ».')},
  unpark:(d,el,e)=>{if(e&&e.target.closest('.x'))return;const a=parkedGet();const w=a.find(x=>x.id===d.id);if(!w)return;const P=ui.pos;
   if(P.pays.length){toast('Retirez d\'abord les paiements de la vente en cours.',true);return}
-  const rest=a.filter(x=>x.id!==w.id);if(P.cart.length)rest.unshift({id:uid('W'),at:hm(nowMin()),date:TODAY,user:ui.user.id,clientId:P.clientId||'',cart:P.cart});parkedSet(rest);
-  Object.assign(P,{cart:w.cart,clientId:w.clientId||'',pays:[],amount:'',key:null,mode:'complet',due:'',cashMode:false,tendered:'',detail:false});toast('Vente reprise.')},
+  const rest=a.filter(x=>x.id!==w.id);if(P.cart.length)rest.unshift({id:uid('W'),at:hm(nowMin()),date:TODAY,user:ui.user.id,clientId:P.clientId||'',parrainId:P.parrainId||'',cart:P.cart});parkedSet(rest);
+  Object.assign(P,{cart:w.cart,clientId:w.clientId||'',parrainId:w.parrainId||'',cagOff:'',pays:[],amount:'',key:null,mode:'complet',due:'',cashMode:false,tendered:'',detail:false});toast('Vente reprise.')},
  dropParked:d=>{parkedSet(parkedGet().filter(x=>x.id!==d.id));toast('Vente en attente supprimée.')},
  globaldisc:()=>{const P=ui.pos;const v=parseFloat(String(val('pos-gdisc')).replace(',','.'));if(isNaN(v)||v<0||v>100){toast('Saisissez un pourcentage entre 0 et 100.',true);return}
   P.cart.forEach(l=>l.disc=v);P.pays=[];toast(v?`Remise de ${String(v).replace('.',',')} % appliquée à toute la vente.`:'Remises retirées.')},
@@ -2742,16 +2805,16 @@ const A={
   P.pays.push({method:P.method,amount:amt});P.amount='';render()},
  rmpay:d=>{ui.pos.pays.splice(+d.i,1);render()},
  validate:()=>{
-  const P=ui.pos;if(P.busy)return;if(!P.key)P.key=uid('cart');if(S.processed.has(P.key)){toast('Cette vente a déjà été enregistrée.',true);return}
+  const P=ui.pos;if(P.busy)return;if(!parGuard())return;if(!P.key)P.key=uid('cart');if(S.processed.has(P.key)){toast('Cette vente a déjà été enregistrée.',true);return}
   const T=posTotals();const cashPay=P.pays.filter(p=>p.method==='Espèces').reduce((a,p)=>a+p.amount,0);
-  const SD=posDate(),back=SD!==TODAY;
+  const SD=posDate(),back=SD!==TODAY;const LN=posLines(),CAG=posCag(),PAR=P.parrainId;
   if(cashPay>0&&!S.cash&&!back){toast('Ouvrez la caisse avant d\'encaisser des espèces.',true);return}
   for(const l of P.cart){if(l.kind==='P'&&prd(l.refId).stock<l.qty){toast(`Stock insuffisant pour ${l.name}.`,true);return}}
   P.busy=true;render();
   setTimeout(()=>{ // simule l'aller-retour serveur ; la clé empêche un second enregistrement
    S.processed.add(P.key);
    const change=Math.max(0,-T.rest);
-   const isAdv=T.rest>0&&P.pays.length>0;const sale={id:uid('V'),no:nextNo('REC'),date:SD,time:back?(P.time||'12:00'):hm(nowMin()),...(back?{backdated:true,entered:TODAY+' '+hm(nowMin())}:{}),...(P.note?{note:P.note}:{}),clientId:P.clientId||null,lines:P.cart.map(l=>({...l})),total:T.total,user:ui.user.id,status:'validée',key:P.key,advance:isAdv,dueDate:isAdv?(P.due||addDays(TODAY,7)):''};
+   const isAdv=T.rest>0&&P.pays.length>0;const sale={id:uid('V'),no:nextNo('REC'),date:SD,time:back?(P.time||'12:00'):hm(nowMin()),...(back?{backdated:true,entered:TODAY+' '+hm(nowMin())}:{}),...(P.note?{note:P.note}:{}),clientId:P.clientId||null,lines:LN,total:T.total,user:ui.user.id,status:'validée',key:P.key,...(PAR?{parrainId:PAR,parrainAmt:PARRAIN_AMT}:{}),...(CAG>0?{cagUsed:CAG,cagBy:P.clientId}:{}),advance:isAdv,dueDate:isAdv?(P.due||addDays(TODAY,7)):''};
    S.sales.push(sale);
    sale.lines.filter(l=>l.kind==='P').forEach(l=>{prd(l.refId).stock-=l.qty;S.stockMoves.push({id:uid('SM'),date:SD,pid:l.refId,type:'Vente',qty:-l.qty,reason:'Vente '+sale.no,user:ui.user.id,saleLine:sale.id+':'+l.refId})});
    // abonnement / forfait vendu → création de la formule
@@ -2760,7 +2823,8 @@ const A={
     if(p.method===ADV){const ids=consumeAdvance(sale.clientId,amount,sale);pay.kind='Déduit de l\'avance '+ids.join(', ');log('Avance utilisée',`${ids.join(', ')} · ${fmtM(amount)} sur ${sale.no}`)}
     if(p.method==='Espèces'&&!back&&S.cash)S.cash.moves.push({id:uid('M'),time:sale.time,type:'Encaissement',amount,reason:(isAdv?'Avance vente ':'Vente ')+sale.no,ref:pay.id,user:ui.user.id})});
    log(back?'Vente antérieure (régularisation)':isAdv?'Vente avec avance':'Vente',`${sale.no}${back?' · datée du '+fmtD(SD)+' '+sale.time:''} · ${fmtM(sale.total)}${T.rest>0?' · avance '+fmtM(T.paid)+' · reste dû '+fmtM(T.rest)+(isAdv?' au '+fmtD(sale.dueDate):''):''}`);
-   Object.assign(ui.pos,{cart:[],pays:[],amount:'',key:null,busy:false,clientId:'',mode:'complet',due:'',cashMode:false,tendered:'',detail:false,payOpen:false,note:'',sel:-1});
+   if(PAR)log('Parrainage',`${sale.no} · ${cname(sale.clientId)} envoyée par ${cname(PAR)} · cagnotte +${fmtM(PARRAIN_AMT)}`);if(CAG>0)log('Cagnotte utilisée',`${sale.no} · ${cname(sale.cagBy)} · ${fmtM(CAG)}`);
+   Object.assign(ui.pos,{cart:[],pays:[],amount:'',key:null,busy:false,clientId:'',parrainId:'',cagOff:'',mode:'complet',due:'',cashMode:false,tendered:'',detail:false,payOpen:false,note:'',sel:-1});
    ui.modal={type:'receipt',id:sale.id,change};render();
   },450);
  },
@@ -2797,9 +2861,9 @@ const A={
  perm:d=>{S.perms[d.k]=!S.perms[d.k];log('Permission modifiée',`${d.k} : ${S.perms[d.k]?'accordée':'retirée'}`);render()},
  saveClient:d=>{const first=val('nc-first'),last=val('nc-last'),phone=val('nc-phone');if(!first||!last){showErr('nc-err','Le prénom et le nom sont obligatoires.');return}
   const norm=phone.replace(/\D/g,'');if(norm&&S.clients.some(c=>c.phone.replace(/\D/g,'').endsWith(norm.slice(-8)))){showErr('nc-err','Un client existe déjà avec ce numéro de téléphone.');return}
-  const c={id:'CL'+String(S.clients.length+1).padStart(3,'0'),first,last,phone:phone||'—',email:val('nc-email'),birth:val('nc-birth'),created:TODAY,contact:val('nc-contact'),consent:document.getElementById('nc-consent').checked,notes:val('nc-notes')};
-  S.clients.push(c);log('Création client',c.id+' · '+first+' '+last);if(d.from==='pos')ui.pos.clientId=c.id;ui.modal=d.from==='adv'?{type:'newAdvance',id:c.id}:d.from==='inv'?{type:'saleInvoice',id:d.ref,preset:c.id}:null;toast('Client enregistré : '+first+' '+last+'.')},
- sellTo:d=>{ui.pos.clientId=d.id;ui.modal=null;ui.view='pos';render()},
+  const c={id:Store.PROD?uid('CL'):'CL'+String(S.clients.length+1).padStart(3,'0'),first,last,phone:phone||'—',email:val('nc-email'),birth:val('nc-birth'),created:TODAY,contact:val('nc-contact'),consent:document.getElementById('nc-consent').checked,notes:val('nc-notes')};
+  S.clients.push(c);log('Création client',c.id+' · '+first+' '+last);if(d.from==='pos')ui.pos.clientId=c.id;if(d.from==='parrain')ui.pos.parrainId=c.id;ui.modal=d.from==='adv'?{type:'newAdvance',id:c.id}:d.from==='inv'?{type:'saleInvoice',id:d.ref,preset:c.id}:null;toast('Client enregistré : '+first+' '+last+'.')},
+ sellTo:d=>{ui.pos.clientId=d.id;ui.pos.pays=[];ui.modal=null;ui.view='pos';render()},
  bookFor:d=>{ui.modal={type:'newBooking',clientId:d.id};ui.view='agenda';render()},
  qstatus:d=>{const q=S.quotes.find(x=>x.id===d.id);q.status=d.s;log('Devis '+d.s,q.no);toast(`Devis ${q.no} : ${d.s}.`)},
  convert:async d=>{const q=S.quotes.find(x=>x.id===d.id);if(q.status!=='accepté')return;
@@ -2878,7 +2942,7 @@ const FILE_HANDLERS={};
 const INPUT={
  posq:v=>{ui.pos.q=v},posdue:v=>{ui.pos.due=v;return false},posclient:v=>{ui.pos.clientId=v;ui.pos.pays=ui.pos.pays.filter(p=>p.method!==ADV);if(ui.pos.method===ADV)ui.pos.method='Espèces'},posamount:v=>{ui.pos.amount=v;return false},
  disc:(v,el)=>{const n=Math.max(0,Math.min(100,parseFloat(v.replace(',','.'))||0));ui.pos.cart[+el.dataset.i].disc=n},
- catq:v=>{ui.cat.q=v},salesq:v=>{ui.sales.q=v;ui.sales.page=1},salesmeth:v=>{ui.sales.method=v;ui.sales.page=1},salesmonth:v=>{ui.sales.month=v;ui.sales.page=1},advq:v=>{ui.adv.q=v},expmonth:v=>{ui.exp.month=v},nasvc:(v)=>{const el=document.getElementById('na-purpose');const am=document.getElementById('na-amount');if(v&&el&&!el.value)el.value=svc(v).name;if(v&&am&&!am.value)am.value=toInput(svc(v).price);return false},cliq:v=>{ui.cli.q=v;ui.cli.page=1},docsq:v=>{ui.docs.q=v},expq:v=>{ui.exp.q=v},
+ artq:v=>{ui.art.q=v},catq:v=>{ui.cat.q=v},salesq:v=>{ui.sales.q=v;ui.sales.page=1},salesmeth:v=>{ui.sales.method=v;ui.sales.page=1},salesmonth:v=>{ui.sales.month=v;ui.sales.page=1},advq:v=>{ui.adv.q=v},expmonth:v=>{ui.exp.month=v},nasvc:(v)=>{const el=document.getElementById('na-purpose');const am=document.getElementById('na-amount');if(v&&el&&!el.value)el.value=svc(v).name;if(v&&am&&!am.value)am.value=toInput(svc(v).price);return false},cliq:v=>{ui.cli.q=v;ui.cli.page=1},docsq:v=>{ui.docs.q=v},expq:v=>{ui.exp.q=v},
  fcat:v=>{ui.fcat=v},fuser:v=>{ui.fuser=v},
  postender:v=>{ui.pos.tendered=v},
  posdate:v=>{if(/^(19|20)\d\d-\d\d-\d\d$/.test(v)&&v<=TODAY){ui.pos.date=v===TODAY?'':v;const el=document.activeElement;if(el&&el.id==='pos-date')return false}return false},postime:v=>{ui.pos.time=v;return false},
@@ -2888,7 +2952,7 @@ const INPUT={
  attclub:v=>{ui.club.sid=v},clubfrom:v=>{ui.club.from=v},clubto:v=>{ui.club.to=v},
  renewdays:v=>{const n=parseInt(v);if(n>=1&&n<=90)S.settings.renewDays=n;return false},
  cpick:(v,el)=>{const px=el.dataset.px;const r=document.getElementById(px+'-res');if(!r)return false;const t=v.trim();if(t.length<2){r.innerHTML='';return false}const hits=clientMatches(t,/\d{3}/.test(t)?t:'').slice(0,8);
-  r.innerHTML=hits.map(({c,why})=>`<button type="button" class="pick" data-a="cpickChoose" data-px="${px}" data-id="${c.id}"><b>${esc(c.first+' '+c.last)}</b><span class="note">${esc(c.phone)}${why==='nom proche'?' · orthographe proche':''}</span></button>`).join('')||'<div class="pick-sel">Aucune cliente trouvée : cliquez « Nouvelle cliente ».</div>';return false},
+  r.innerHTML=hits.map(({c,why})=>`<button type="button" class="pick" data-a="cpickChoose" data-px="${px}" data-id="${c.id}"><b>${star(c.id)}${esc(c.first+' '+c.last)}</b><span class="note">${esc(c.phone)}${why==='nom proche'?' · orthographe proche':''}</span></button>`).join('')||`<div class="pick-sel">Aucune cliente trouvée : cliquez « ${px==='pp'?'Ajouter la marraine':'Nouvelle cliente'} ».</div>`;return false},
  nmq:v=>{const t=v.trim();const h=document.getElementById('nm-client');if(h&&h.value!=='__new')h.value='';const r=document.getElementById('nm-res');if(!r)return false;if(t.length<2){r.innerHTML='';return false}
   const hits=clientMatches(t,/\d{3}/.test(t)?t:'').slice(0,8);
   r.innerHTML=hits.map(({c,why})=>`<button type="button" class="pick" data-a="nmPick" data-id="${c.id}"><b>${esc(c.first+' '+c.last)}</b><span class="note">${esc(c.phone)}${why==='nom proche'?' · orthographe proche':''}</span></button>`).join('')||`<div class="pick-sel">Aucune cliente trouvée. Cliquez « Nouvelle » pour la créer.</div>`;return false},
